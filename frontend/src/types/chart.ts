@@ -2,6 +2,7 @@ import { ChartType, ColorScheme } from './enums';
 
 export interface ChartConfig {
   id: string;
+  projectId: string;
   datasetId: string;
   name: string;
   type: ChartType;

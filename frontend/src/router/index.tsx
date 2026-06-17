@@ -5,6 +5,7 @@ import { ReportBuilder } from '../pages/ReportBuilder';
 import { Statistics } from '../pages/Statistics';
 import { Workspace } from '../pages/Workspace';
 import { useThemeStore } from '../stores/themeStore';
+import { ProjectSwitcher } from '../components/common/ProjectSwitcher';
 
 const AppShell = () => {
   const mode = useThemeStore((state) => state.mode);
@@ -13,6 +14,7 @@ const AppShell = () => {
     <div className="app-shell" data-theme={mode}>
       <nav className="main-nav">
         <strong>LabVista</strong>
+        <ProjectSwitcher />
         <NavLink to="/workspace">工作台</NavLink>
         <NavLink to="/chart-editor">编辑器</NavLink>
         <NavLink to="/report-builder">报告</NavLink>

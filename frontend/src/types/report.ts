@@ -8,6 +8,7 @@ export interface ReportLayoutItem {
 
 export interface Report {
   id: string;
+  projectId: string;
   name: string;
   createdAt: string;
   updatedAt: string;

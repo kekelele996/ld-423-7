@@ -4,3 +4,4 @@ export * from './enums';
 export * from './filter';
 export * from './report';
 export * from './stat';
+export * from './project';

@@ -9,6 +9,7 @@ export type DatasetRow = Record<string, string | number | boolean | null>;
 
 export interface Dataset {
   id: string;
+  projectId: string;
   name: string;
   description: string;
   sourceFileName: string;

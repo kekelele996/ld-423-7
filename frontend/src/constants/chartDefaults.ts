@@ -1,7 +1,8 @@
 import { ChartConfig, ChartType, ColorScheme } from '../types';
 
-export const createDefaultChartConfig = (datasetId: string, xField = '', yField = ''): ChartConfig => ({
+export const createDefaultChartConfig = (projectId: string, datasetId: string, xField = '', yField = ''): ChartConfig => ({
   id: crypto.randomUUID(),
+  projectId,
   datasetId,
   name: '未命名图表',
   type: ChartType.Scatter,

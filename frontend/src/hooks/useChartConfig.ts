@@ -2,12 +2,18 @@ import { useMemo } from 'react';
 import { ChartConfig, Dataset } from '../types';
 import { createDefaultChartConfig } from '../constants/chartDefaults';
 
-export const useChartConfig = (dataset?: Dataset) => {
+export const useChartConfig = (dataset?: Dataset, projectId?: string) => {
   const suggestedConfig = useMemo(() => {
     if (!dataset) return undefined;
     const numeric = dataset.columns.find((column) => column.type === 'Number');
-    return createDefaultChartConfig(dataset.id, dataset.columns[0]?.name ?? '', numeric?.name ?? dataset.columns[1]?.name ?? '');
-  }, [dataset]);
+    const effectiveProjectId = projectId ?? dataset.projectId;
+    return createDefaultChartConfig(
+      effectiveProjectId,
+      dataset.id,
+      dataset.columns[0]?.name ?? '',
+      numeric?.name ?? dataset.columns[1]?.name ?? '',
+    );
+  }, [dataset, projectId]);
 
   const validateConfig = (config: ChartConfig) => {
     const errors: string[] = [];

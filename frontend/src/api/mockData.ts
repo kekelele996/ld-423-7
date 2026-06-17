@@ -3,6 +3,7 @@ import { createDefaultChartConfig } from '../constants/chartDefaults';
 
 export const sampleDataset: Dataset = {
   id: 'dataset-demo-growth',
+  projectId: 'project-demo',
   name: '细胞培养增长实验',
   description: '不同培养条件下的 OD600 和产物表达量。',
   sourceFileName: 'cell-growth-demo.csv',
@@ -30,7 +31,7 @@ export const sampleDataset: Dataset = {
 };
 
 export const sampleChart = {
-  ...createDefaultChartConfig(sampleDataset.id, 'day', 'yield'),
+  ...createDefaultChartConfig('project-demo', sampleDataset.id, 'day', 'yield'),
   id: 'chart-demo-yield',
   name: '培养周期与表达量',
   type: ChartType.Line,
